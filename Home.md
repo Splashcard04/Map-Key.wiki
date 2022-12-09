@@ -40,7 +40,6 @@ new PlayerAnim(0, 10).position([[0, 0, 0, 0], [0, 10, 0, 0.5], [0, 0, 0, 1, "eas
 ```
 # Documentation
 there are 2 similar ways to call these functions, one using const and one not, each function will be documented here
-### despawner
 **option 1**
 ```ts
 new despwner("Contains", [
@@ -62,7 +61,18 @@ des.exclude([
 ```
 these 2 choices will apply to almost all of the functions here, for any that it doesn't I'll say that in the documentation for the function
 
-despawn will take the selected environment pieces from your array and move them out of the player's sight with the capability to exclude environment pieces from your original array and completely despawn your selected environment pieces.
+### despawner
+
+```ts
+const des = new despawner("Contains", [
+   "Environment"
+])
+des.exclude([
+   "Towers",
+   "Auroras"
+])```
+
+despawn will take the selected environment pieces from your array and move them out of the player's sight with the capability to exclude environment pieces from your original array and completely despawn your selected environment pieces if you would rather do it that way.
 #### Parameters
 | Parameter        | type                        | description                                                                                                                                                                                       |
 |------------------|-----------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -70,3 +80,27 @@ despawn will take the selected environment pieces from your array and move them 
 | `ids`            | `string[]`                  | an array of environment IDs to despawn (hint, use `"Enviornment"` and `"Contains"` to despawn an entire environment                                                                               |
 | `.excludes()`    | `string[]`                  | exclude anything from your original array if ids (useful for bringing back small amounts of environment pieces after despawning a lot)                                                            |
 | `.hardDespawn()` | void                        | set all selected environment pieces to `active = false` rather than moving them out of the player's sight, note that you can not use the environment piece duplicated or not if this is initiated |
+
+### playerAnim
+```ts
+new playerAnim(0, 100).position([[0, 0, 0, 0], [0, 0, 100, 1, "easeInSine"]]).rotation([[0, 0, 0, 0], [0, 90, 0, 1])//please dont rotate in player movement
+```
+playerAnim **will animate the player and the notes together** so no need for an extra parent track to assign to the notes, you can move and rotate the player with any amount of keyframes.
+#### Parameters
+| Parameter     | type            | description                                                      |
+|---------------|-----------------|------------------------------------------------------------------|
+| `time`        | number          | the time to start the player movement                            |
+| `timeEnd`     | number          | the time to end the player movement **not the same as duration** |
+| `.position()` | `KeyframesVec3` | the position keyframes for the player track                      |
+| `.rotation()` | `KeyframesVec3  | the rotation keyframes for the player track                      |
+### geoMaterial
+```ts
+new geoMaterail("water", {
+    shader: "BaseWater"
+}).addGroup({
+    scene,
+    "water",
+    "Cube"
+})
+```
+geoMaterial will add a customizable preset geometry material to your map.geoMaterials field. This class can add the current, you will have to use a new function for each but an update is planned where an array of materials is used so that you can create all of your materials as easily as possible
