@@ -70,7 +70,8 @@ const des = new despawner("Contains", [
 des.exclude([
    "Towers",
    "Auroras"
-])```
+])
+```
 
 despawn will take the selected environment pieces from your array and move them out of the player's sight with the capability to exclude environment pieces from your original array and completely despawn your selected environment pieces if you would rather do it that way.
 #### Parameters
@@ -103,4 +104,14 @@ new geoMaterail("water", {
     "Cube"
 })
 ```
-geoMaterial will add a customizable preset geometry material to your map.geoMaterials field. This class can add the current, you will have to use a new function for each but an update is planned where an array of materials is used so that you can create all of your materials as easily as possible
+geoMaterial will add a customizable preset geometry material to your map.geoMaterials field. This class can add the current, you will have to use a new function for each, but an update is planned where an array of materials is used so that you can create all of your materials as easily as possible.  GeoMaterials allows you to construct a material just like you do in rm but also allows for an option to add to a primary group of your ModelScene.
+#### Parameters
+| Parameter            | type                    | description                                                    |
+|----------------------|-------------------------|----------------------------------------------------------------|
+| `name`               | string                  | the name of your created geometry material                     |
+| `material`           | {}                      | the material properties of your material                       |
+| `.addGroup()`        | {}                      | add a primary group for the created material                   |
+| `.addGroup()` params |                         | the rotation keyframes for the player track                    |
+| `sceneName`          | `ModelScene` \| rawText | the name of your ModelScene to add the primary group to        |
+| `blenderMatName`     | string                  | the name of your material in blender                           |
+| `type`               | `GEO_TYPE` \| string    | the type of geometry to add to your group (cube, sphere, ect.) |
