@@ -115,3 +115,14 @@ geoMaterial will add a customizable preset geometry material to your map.geoMate
 | `sceneName`          | `ModelScene` \| rawText | the name of your ModelScene to add the primary group to        |
 | `blenderMatName`     | string                  | the name of your material in blender                           |
 | `type`               | `GEO_TYPE` \| string    | the type of geometry to add to your group (cube, sphere, ect.) |
+## ModelScene Utils
+### lightGroup
+```ts
+new lightGroup(
+   new Environment("Aurora$", "Regex"),
+   15,
+   [1, 1, 1]
+).sceneName(scene).matName("aurora").lightIDMin(100).lightType(0)
+```
+this one can get a little confusing so ill explain it better here, this will add a primary group of any light object to a scene of your choosing with customizable lightID, lightType and blender material name.  With the blender material name you will need to add to the end, that number will determine the lightID for the placed light, for example a laser with material `matname1` would have light id based on your lightID min so `lightIDmin + number after blender material = lightID` in this case my id would be 101.
+### Parameters
