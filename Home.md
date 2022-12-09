@@ -111,7 +111,7 @@ geoMaterial will add a customizable preset geometry material to your map.geoMate
 | `name`               | string                  | the name of your created geometry material                     |
 | `material`           | {}                      | the material properties of your material                       |
 | `.addGroup()`        | {}                      | add a primary group for the created material                   |
-| `.addGroup()` params |                         | the rotation keyframes for the player track                    |
+| `.addGroup() params` | ======================= | ============================================================== |
 | `sceneName`          | `ModelScene` \| rawText | the name of your ModelScene to add the primary group to        |
 | `blenderMatName`     | string                  | the name of your material in blender                           |
 | `type`               | `GEO_TYPE` \| string    | the type of geometry to add to your group (cube, sphere, ect.) |
