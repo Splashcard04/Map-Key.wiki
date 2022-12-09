@@ -45,7 +45,7 @@ there are 2 similar ways to call these functions, one using const and one not, e
 ```ts
 new despwner("Contains", [
    "Environment"
-]).excludes([
+]).exclude([
    "Lighting",
    "Auroras"
 ])
