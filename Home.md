@@ -1,7 +1,7 @@
 # Intro
 map key is a library of functions designed to extend [ReMapper](https://github.com/Swifter1243/ReMapper) if you don't know what that is then im sorry but this is not the tool for you.  If you do then welcome! Map Key is designed to make otherwise tedious things easier, here are a few examples:
 
-#### despawning environment pieces
+**despawning environment pieces**
 **base ReMapper**
 ```ts
 const piece1 = new Environment("Building$", "Regex")
@@ -19,7 +19,7 @@ new despawner("Regex", [
     "Track$"
 ])
 ```
-##### moving the player: 
+**moving the player**
 **with base ReMapper**
 ```ts
 new CustomEvent(0).assignPlayerToTrack("player").push();
