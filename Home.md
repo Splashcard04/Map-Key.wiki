@@ -60,7 +60,23 @@ des.exclude([
 ])
 ```
 these 2 choices will apply to almost all of the functions here, for any that it doesn't I'll say that in the documentation for the function
-
+# Documentation
+### importing
+```ts
+import { } from "https://deno.land/x/mapkey@0.0.0/src/exports.ts"
+```
+you can add classes and functions to the import just like this
+```ts
+import { despawner, noteFilter, lightGroup } from "https://deno.land/x/mapkey@0.0.0/src/exports.ts"
+```
+you can also import everything
+```ts
+import * as mk from "https://deno.land/x/mapkey@0.0.0/src/exports.ts"
+```
+this isnt recommended though, because you will have to prefix everything with `ml`
+```ts
+new ml.despawner()
+```
 ### despawner
 
 ```ts
@@ -126,3 +142,83 @@ new lightGroup(
 ```
 this one can get a little confusing so ill explain it better here, this will add a primary group of any light object to a scene of your choosing with customizable lightID, lightType and blender material name.  With the blender material name you will need to add to the end, that number will determine the lightID for the placed light, for example a laser with material `matname1` would have light id based on your lightID min so `lightIDmin + number after blender material = lightID` in this case my id would be 101.
 ### Parameters
+|  Param         | Type          | description                                              |
+|----------------|---------------|----------------------------------------------------------|
+| `object`       | `ModelObject` | the environment/ geometry piece of your light            |
+| `amount`       | integer       | the amount of the specified object                       |
+| `scale?`       | Vec3          | the scale offset of your object (for environment pieces) |
+| `.sceneName()` | `ModelScene`  | The name of your ModelScene                              |
+| `.matName()`   | string        | the name of your material for this object in blender     |
+| `.lightIDMin`  | integer       | the minimum lightID of your model lasers                 |
+| `.lightType()` | integer       | the light type (lane) to light your model lasers with    |
+### Note Filter
+```ts
+new noteFilter(0, 50, n => {
+   n.NJS = 6;
+   n.animate.dissolve = [[0, 0], [1, 0.5]]
+   n.animate.dissolveArrow = [[0, 0], [1, 0.5]]
+}).positions([
+   [0, 0], [0, 1]
+])
+```
+This class is fairly self explanatory, it will take any specified note positions and apply custom data to them.
+#### Params
+|  Param         | Type        | description                                     |
+|----------------|-------------|-------------------------------------------------|
+| `timeStart`    | number      | the time to start applying customData           |
+| `timeEnd`      | number      | the time to stop applying the custom data       |
+| `forNote`      | `n: (Note)` | the note passing (`n=>`) and custom data (`n.`) |
+| `.positions()` | number[[]]  | the positions to select and apply               |
+### noteSplit
+```ts
+new noteSplit(0, 50).left(l => {
+   l.NJS = 6;
+   l.animate.dissolve = [[0, 0], [1, 0.5]]
+   l.animate.dissolveArrow = [[0, 0], [1, 0.5]]
+   l.animate.position = [[-10, 10, 0, 0], [0, 0, 0, 0.3, "EaseOutSine", "SplineCatlumRom"]]
+}).right(r => {
+      l.NJS = 6;
+   l.animate.dissolve = [[0, 0], [1, 0.5]]
+   l.animate.dissolveArrow = [[0, 0], [1, 0.5]]
+   l.animate.position = [[10, 10, 0, 0], [0, 0, 0, 0.3, "EaseOutSine", "SplineCatlumRom"]]
+})
+```
+This will split your notes into 2 groups: left and right.  You can apply custom data to each of these making note paths very easy
+#### Params
+|  Param      | Type         | description                                                        |
+|-------------|--------------|--------------------------------------------------------------------|
+| `timeStart` | number       | the time to start applying customData                              |
+| `timeEnd`   | number       | the time to stop applying the custom data                          |
+| `.left()`   | `for note L` | the note passing (`l=>`) and custom data (`l.`) for the left note  |
+| `.right()`  | `for note R` | the note passing (`r=>`) and custom data (`r.`) for the right note |
+## Other Functions
+### rgb
+```ts
+const note = new Note(0, 10)
+note.color = rgb([255, 255, 255, 1])
+note.push()
+```
+rgb will let you use 0 - 255 color values rather than 0-1 which are still beat saber compatible.
+#### Params
+|  Param | Type   | description                                |
+|--------|--------|--------------------------------------------|
+| `r`    | number | the red value to be / 255                  |
+| `g`    | number | the green value to be / 255                |
+| `b`    | number | the blue value to be / 255                 |
+| `a`    | number | the alpha value which **will not** be /255 |
+### All Between
+```ts
+allBetween(true, 0, 10, a => {
+   a.animate.definitePosition = [[0, 0, 0, 0], [0, 10, 10, 1, "splineCatlumRom"]]
+})
+```
+this will select all notes (notes, chains, arcs) with an option to also select walls and apply custom data to them
+#### Params
+|  Param         | Type       | description                                                         |
+|----------------|------------|---------------------------------------------------------------------|
+| `includeWalls` | boolean    | does the statment include walls?                                    |
+| `timeStart`    | number     | the time to start applying custom data                              |
+| `timeEnd`      | number     | the time to start applying custom data                              |
+| `forAll`       | `a => all` | the passing (`a=>`) and custom data (`a.`) for the selected objects |
+
+Thank you for using map-key, bye bye :)
