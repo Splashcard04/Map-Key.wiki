@@ -4,7 +4,7 @@ map key is a library of functions designed to extend [ReMapper](https://github.c
 # Documentation
 ### importing
 ```ts
-import { } from "https://deno.land/x/mapkey@0.0.0/src/exports.ts"
+import { } from "https://deno.land/x/mapkey@0.0.4/src/exports.ts"
 ```
 you can add classes and functions to the import just like this
 ```ts
@@ -12,46 +12,54 @@ import { despawner, noteFilter, lightGroup } from "https://deno.land/x/mapkey@0.
 ```
 you can also import everything
 ```ts
-import * as mk from "https://deno.land/x/mapkey@0.0.0/src/exports.ts"
+import * as mk from "https://deno.land/x/mapkey@0.0.4/src/exports.ts"
 ```
-this isnt recommended though, because you will have to prefix everything with `ml`
+this isnt recommended though, because you will have to prefix everything with `mk`
 ```ts
-new ml.despawner()
+new mk.despawner()
 ```
-# despawner
+# Functions and Documentation
+## despawner
 
+despawner will take the selected environment pieces from your array and move them out of the player's sight with the capability to exclude environment pieces from your original array and completely despawn your selected environment pieces if you would rather do it that way.
+
+### Example
 ```ts
-const des = new despawner("Contains", [
-   "Environment"
+const remove = new despawner("Contains", [
+    "Environment"
 ])
-des.exclude([
-   "Towers",
-   "Auroras"
+remove.restore([
+    "Sun"
 ])
+remove.despawn()
 ```
-
-despawn will take the selected environment pieces from your array and move them out of the player's sight with the capability to exclude environment pieces from your original array and completely despawn your selected environment pieces if you would rather do it that way.
-## Parameters
+this will move all environment pieces to -9999 on all axis, it will then restore the sun's original position, allowing for mass environment removal with small amounts of compensation to restore a non duplicated object's position.  Finally `despawn()` is essentially a push method
+### Parameters
 | Parameter        | type                        | description                                                                                                                                                                                       |
 |------------------|-----------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `lookup`         | `rm.LOOKUP` (lookup method) | the lookup method to find your IDs to despawn and exclude                                                                                                                                         |
 | `ids`            | `string[]`                  | an array of environment IDs to despawn (hint, use `"Enviornment"` and `"Contains"` to despawn an entire environment                                                                               |
 | `.excludes()`    | `string[]`                  | exclude anything from your original array if ids (useful for bringing back small amounts of environment pieces after despawning a lot)                                                            |
-| `.hardDespawn()` | void                        | set all selected environment pieces to `active = false` rather than moving them out of the player's sight, note that you can not use the environment piece duplicated or not if this is initiated |
+### Push Methods
 
-# playerAnim
+| Method          | Params? | description                                                                                         |
+|-----------------|---------|-----------------------------------------------------------------------------------------------------|
+| `despawn()`     | void    | move objects to -9999 on all axis effectively despawning them but allowing for farther use later on |
+| `hardDespawn()` | void    | set all selected pieces to `.active = false` not allowing for farther use                           |
+
+## playerAnim
 ```ts
-new playerAnim(0, 100).position([[0, 0, 0, 0], [0, 0, 100, 1, "easeInSine"]]).rotation([[0, 0, 0, 0], [0, 90, 0, 1])//please dont rotate in player movement
+new playerAnim(0, 100).position([[0, 0, 0, 0], [0, 0, 100, 1, "easeInSine"]]).rotation([[0, 0, 0, 0], [0, 90, 0, 1])movement
 ```
 playerAnim **will animate the player and the notes together** so no need for an extra parent track to assign to the notes, you can move and rotate the player with any amount of keyframes.
-## Parameters
+### Parameters
 | Parameter     | type            | description                                                      |
 |---------------|-----------------|------------------------------------------------------------------|
 | `time`        | number          | the time to start the player movement                            |
 | `timeEnd`     | number          | the time to end the player movement **not the same as duration** |
 | `.position()` | `KeyframesVec3` | the position keyframes for the player track                      |
 | `.rotation()` | `KeyframesVec3  | the rotation keyframes for the player track                      |
-# geoMaterial
+## geoMaterial
 ```ts
 new geoMaterail("water", {
     shader: "BaseWater"
