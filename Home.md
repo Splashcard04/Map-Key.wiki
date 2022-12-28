@@ -15,6 +15,18 @@ you can also import everything
 import * as mk from "https://deno.land/x/mapkey@0.0.4/src/exports.ts"
 ```
 this isnt recommended though, because you will have to prefix everything with `mk`
+
+## Map Versions
+Note that map key is a tool for Beatmaps v3 and only supports ReMapper v3 at this time, to use a v2 version of ReMapper import from this link
+```powershell
+import {  } from "https://deno.land/x/enviromodder@5.0.0/src/exports.ts"
+```
+**There ARE broken functions in this version** but it is currently the most compatible with Beatmaps v2
+if you would like to use ReMapper 3.0.0 use this link:
+```powershell
+import {  } from "https://deno.land/x/mapkey@0.0.3/src/exports.ts"
+```
+
 ```ts
 new mk.despawner()
 ```
