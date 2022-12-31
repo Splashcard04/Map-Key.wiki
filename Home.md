@@ -12,7 +12,7 @@ import { despawner, noteFilter, lightGroup } from "https://deno.land/x/mapkey@0.
 ```
 you can also import everything
 ```ts
-import * as mk from "https://deno.land/x/mapkey@0.0.4/src/exports.ts"
+import * as mk from "https://deno.land/x/mapkey@0.1.0/src/exports.ts"
 ```
 this isnt recommended though, because you will have to prefix everything with `mk`
 
@@ -22,6 +22,7 @@ Note that map key is a tool for Beatmaps v3 and only supports ReMapper v3 at thi
 import {  } from "https://deno.land/x/enviromodder@5.0.0/src/exports.ts"
 ```
 **There ARE broken functions in this version** but it is currently the most compatible with Beatmaps v2
+
 if you would like to use ReMapper 3.0.0 use this link:
 ```powershell
 import {  } from "https://deno.land/x/mapkey@0.0.3/src/exports.ts"
@@ -37,13 +38,16 @@ despawner will take the selected environment pieces from your array and move the
 
 ### Example
 ```ts
-const remove = new despawner("Contains", [
-    "Environment"
+const ds = new despawner("Contains", [
+   "Sun",
+   "Moon"
 ])
-remove.restore([
-    "Sun"
-])
-remove.despawn()
+ds.restore = ["Moon"]
+ds.hardDespawn = [
+   "Track",
+   "Construction"
+]
+ds.push();
 ```
 this will move all environment pieces to -9999 on all axis, it will then restore the sun's original position, allowing for mass environment removal with small amounts of compensation to restore a non duplicated object's position.  Finally `despawn()` is essentially a push method
 ### Parameters
@@ -51,134 +55,122 @@ this will move all environment pieces to -9999 on all axis, it will then restore
 |------------------|-----------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `lookup`         | `rm.LOOKUP` (lookup method) | the lookup method to find your IDs to despawn and exclude                                                                                                                                         |
 | `ids`            | `string[]`                  | an array of environment IDs to despawn (hint, use `"Enviornment"` and `"Contains"` to despawn an entire environment                                                                               |
-| `.excludes()`    | `string[]`                  | exclude anything from your original array if ids (useful for bringing back small amounts of environment pieces after despawning a lot)                                                            |
-### Push Methods
+| `excludes`       | `string[]`                  | exclude anything from your original array if ids (useful for bringing back small amounts of environment pieces after despawning a lot)                                                            |
+| `hardDespawn()`  | `string[]`                  | set sleeted environment peice to `active = false`  |
 
-| Method          | Params? | description                                                                                         |
-|-----------------|---------|-----------------------------------------------------------------------------------------------------|
-| `despawn()`     | void    | move objects to -9999 on all axis effectively despawning them but allowing for farther use later on |
-| `hardDespawn()` | void    | set all selected pieces to `.active = false` not allowing for farther use                           |
+#### AdvancedDespawner
+advanced despawner is a subset class of the original despawner which allows you to select different lookup methods for each environment piece.
+##### example:
+```js
+const ds = new advDespawner([["Sun", "Moon"], "Contains"])
+ds.hardDespawn = true; //boolean
+ds.push();
+```
+#### Params
+| Param         | Type                   | description                                                               |
+|---------------|------------------------|---------------------------------------------------------------------------|
+| `despawn`     | [`string[]`, `LOOKUP`] | select lookup methods for multiple arrays of ids to despawn               |
+| `hardDespawn` | `boolean`              | set all selected pieces to `.active = false` not allowing for farther use |
+| `restore`     | [`string[]`, `LOOKUP`] | restore any peices from being despawned with position or `active = false` |
 
-## playerAnim
-```ts
-new playerAnim(0, 100).position([[0, 0, 0, 0], [0, 0, 100, 1, "easeInSine"]]).rotation([[0, 0, 0, 0], [0, 90, 0, 1])movement
-```
-playerAnim **will animate the player and the notes together** so no need for an extra parent track to assign to the notes, you can move and rotate the player with any amount of keyframes.
-### Parameters
-| Parameter     | type            | description                                                      |
-|---------------|-----------------|------------------------------------------------------------------|
-| `time`        | number          | the time to start the player movement                            |
-| `timeEnd`     | number          | the time to end the player movement **not the same as duration** |
-| `.position()` | `KeyframesVec3` | the position keyframes for the player track                      |
-| `.rotation()` | `KeyframesVec3  | the rotation keyframes for the player track                      |
-## geoMaterial
-```ts
-new geoMaterail("water", {
-    shader: "BaseWater"
-}).addGroup({
-    scene,
-    "water",
-    "Cube"
-})
-```
-geoMaterial will add a customizable preset geometry material to your map.geoMaterials field. This class can add the current, you will have to use a new function for each, but an update is planned where an array of materials is used so that you can create all of your materials as easily as possible.  GeoMaterials allows you to construct a material just like you do in rm but also allows for an option to add to a primary group of your ModelScene.
-## Parameters
-| Parameter            | type                    | description                                                    |
-|----------------------|-------------------------|----------------------------------------------------------------|
-| `name`               | string                  | the name of your created geometry material                     |
-| `material`           | {}                      | the material properties of your material                       |
-| `.addGroup()`        | {}                      | add a primary group for the created material                   |
-| `.addGroup() params` | ======================= | ============================================================== |
-| `sceneName`          | `ModelScene` \| rawText | the name of your ModelScene to add the primary group to        |
-| `blenderMatName`     | string                  | the name of your material in blender                           |
-| `type`               | `GEO_TYPE` \| string    | the type of geometry to add to your group (cube, sphere, ect.) |
-# lightGroup
-```ts
-new lightGroup(
-   new Environment("Aurora$", "Regex"),
-   15,
-   [1, 1, 1]
-).sceneName(scene).matName("aurora").lightIDMin(100).lightType(0)
-```
-this one can get a little confusing so ill explain it better here, this will add a primary group of any light object to a scene of your choosing with customizable lightID, lightType and blender material name.  With the blender material name you will need to add to the end, that number will determine the lightID for the placed light, for example a laser with material `matname1` would have light id based on your lightID min so `lightIDmin + number after blender material = lightID` in this case my id would be 101.
-## Parameters
-|  Param         | Type          | description                                              |
-|----------------|---------------|----------------------------------------------------------|
-| `object`       | `ModelObject` | the environment/ geometry piece of your light            |
-| `amount`       | integer       | the amount of the specified object                       |
-| `scale?`       | Vec3          | the scale offset of your object (for environment pieces) |
-| `.sceneName()` | `ModelScene`  | The name of your ModelScene                              |
-| `.matName()`   | string        | the name of your material for this object in blender     |
-| `.lightIDMin`  | integer       | the minimum lightID of your model lasers                 |
-| `.lightType()` | integer       | the light type (lane) to light your model lasers with    |
-# Note Filter
-```ts
-new noteFilter(0, 50, n => {
-   n.NJS = 6;
-   n.animate.dissolve = [[0, 0], [1, 0.5]]
-   n.animate.dissolveArrow = [[0, 0], [1, 0.5]]
-}).positions([
-   [0, 0], [0, 1]
+## Player Animation
+`playerAnim` is a class allowing to move and rotate the player while simultaneously parenting the notes to make them follow the players movement and rotation, you can also assign extra tracks to the player or the notes, allowing for notemods and small player movements while moving the player.
+### Example
+```js
+const anim = new playerAnim(0, 50, [
+   [0, 0, 0, 0], [0, 10, 0, 0.5, "easeOutSine"], [0, 0, 0, 1, "easeInOutQuad]
 ])
+anim.rotate = [[0, 0, 0, 0], [0, 0, 0, 1]]
+anim.playerTrack = "player"
+anim.noteTrack = "notes"
+anim.push();
 ```
-This class is fairly self explanatory, it will take any specified note positions and apply custom data to them.
-## Params
-|  Param         | Type        | description                                     |
-|----------------|-------------|-------------------------------------------------|
-| `timeStart`    | number      | the time to start applying customData           |
-| `timeEnd`      | number      | the time to stop applying the custom data       |
-| `forNote`      | `n: (Note)` | the note passing (`n=>`) and custom data (`n.`) |
-| `.positions()` | number[[]]  | the positions to select and apply               |
-# noteSplit
-```ts
-new noteSplit(0, 50).left(l => {
-   l.NJS = 6;
-   l.animate.dissolve = [[0, 0], [1, 0.5]]
-   l.animate.dissolveArrow = [[0, 0], [1, 0.5]]
-   l.animate.position = [[-10, 10, 0, 0], [0, 0, 0, 0.3, "EaseOutSine", "SplineCatlumRom"]]
-}).right(r => {
-      l.NJS = 6;
-   l.animate.dissolve = [[0, 0], [1, 0.5]]
-   l.animate.dissolveArrow = [[0, 0], [1, 0.5]]
-   l.animate.position = [[10, 10, 0, 0], [0, 0, 0, 0.3, "EaseOutSine", "SplineCatlumRom"]]
-})
-```
-This will split your notes into 2 groups: left and right.  You can apply custom data to each of these making note paths very easy
-## Params
-|  Param      | Type         | description                                                        |
-|-------------|--------------|--------------------------------------------------------------------|
-| `timeStart` | number       | the time to start applying customData                              |
-| `timeEnd`   | number       | the time to stop applying the custom data                          |
-| `.left()`   | `for note L` | the note passing (`l=>`) and custom data (`l.`) for the left note  |
-| `.right()`  | `for note R` | the note passing (`r=>`) and custom data (`r.`) for the right note |
-# Other Functions
-## rgb
-```ts
-const note = new Note(0, 10)
-note.color = rgb([255, 255, 255, 1])
-note.push()
-```
-rgb will let you use 0 - 255 color values rather than 0-1 which are still beat saber compatible.
 ### Params
-|  Param | Type   | description                                |
-|--------|--------|--------------------------------------------|
-| `r`    | number | the red value to be / 255                  |
-| `g`    | number | the green value to be / 255                |
-| `b`    | number | the blue value to be / 255                 |
-| `a`    | number | the alpha value which **will not** be /255 |
-## All Between
-```ts
-allBetween(true, 0, 10, a => {
-   a.animate.definitePosition = [[0, 0, 0, 0], [0, 10, 10, 1, "splineCatlumRom"]]
-})
-```
-this will select all notes (notes, chains, arcs) with an option to also select walls and apply custom data to them
-### Params
-|  Param         | Type       | description                                                         |
-|----------------|------------|---------------------------------------------------------------------|
-| `includeWalls` | boolean    | does the statment include walls?                                    |
-| `timeStart`    | number     | the time to start applying custom data                              |
-| `timeEnd`      | number     | the time to start applying custom data                              |
-| `forAll`       | `a => all` | the passing (`a=>`) and custom data (`a.`) for the selected objects |
+| Param         | Type            | description                                          |
+|---------------|-----------------|------------------------------------------------------|
+| `time`        | `number`        | the time to start animating the player               |
+| `timeEnd`     | `number`        | the time to end the player animation                 |
+| `position`    | `KeyframesVec3` | the positions to assign the player to                |
+| `rotation`    | `KeyframesVec3` | the rotations to assign the player to                |
+| `playerTrack` | `string`        | the extra player track to assign the player to       |
+| `noteTrack`   | `string`        | the extra note track to assign the parented notes to |
 
-Thank you for using map-key, bye bye :)
+## geometry material
+`geoMaterial` is a class allowing to make map geometry materials and add them to a primary group of your Model Scene much faster
+### example
+```js
+const water = new geoMaterial("water")
+water.material = { shader: "BillieWater" }
+water.addGroup = {
+   addGroup: true,
+   sceneName: scene,
+   blenderMatName: "water"
+   geoType: "Sphere"
+}
+```
+### Params
+| Param       | Type                                    | description                                                         |
+|-------------|-----------------------------------------|---------------------------------------------------------------------|
+| `name`      | `string`                                | the name of the geoMaterial name                                    |
+| `material`  | `RawGeometryMaterial`                   | the material settings of the geometry object                        |
+| `addGroup?` | `boolean, ModelScene, string, GEO_TYPE` | the settings for adding a primary group with your geometry material |\
+## Multi Environment
+`multiEnv` allows for essentially a ReMapper Environment statement which uses multiple lookup methods to select multiple environment pieces
+### Example
+```js
+const menv = new multiEnv([
+   ["Sun", "Contains"],
+   ["Moon$", "Regex"]
+], x => {
+  x.active = false
+})
+menv.push();
+```
+### Params
+| Param     | Type                       | description                                          |
+|-----------|----------------------------|------------------------------------------------------|
+| `ids`     | `[string, LOOKUP][]`       | the ids and lookup methods in an array for selection |
+| `forEach` | `(x: Environment) => void` | the modifications for the selected pieces            |
+
+## noteFilter
+`noteFilter` is a class which allows you to filter notes between any amount of positions (x, y) or (lineIndex, lineLayer)
+### Example
+```js
+const fil = new noteFilter(0, 10, [
+   [0, 0], [0, 1], [0, 2]
+] n => {
+  n.animate.dissolve = [[0, 0], [1, 0.5]]
+})
+fil.push();
+```
+### Params
+| Param     | Type                | description                                                |
+|-----------|---------------------|------------------------------------------------------------|
+| `time`    | `number`            | the time to start applying modifications to filtered notes |
+| `timeEnd` | `number`            | the time to stop applying modifications to filtered notes  |
+| `forNote` | `(n: Note) => void` | the modifications to filtered notes                        |
+
+## Left Right Notes
+`noteSplit` is a class allowing to split the left and the right notes and applying custom data and modifications to each
+### Example
+```js
+const LR = new noteSplit(0, 20)
+LR.forNoteLeft = l => {
+   l.animate.position = [[-10, 10, 0, 0], [0, 0, 0, 0.3]]
+}
+LR.forNoteRight = r => {
+   r.animate.position = [[10, 10, 0, 0], [0, 0, 0, 0.3]]
+}
+LR.push();
+```
+### Params
+| Param          | Type                | description                                             |
+|----------------|---------------------|---------------------------------------------------------|
+| `time`         | `number`            | the time to start applying modifications to split notes |
+| `timeEnd`      | `number`            | the time to stop applying modifications to split notes  |
+| `forNoteLeft`  | `(n: Note) => void` | the modifications to left notes                         |
+| `forNoteRight` | `(n: Note) => void` | the modifications to right notes                        |
+
+
+# Unfinished
+Filters, LaserGroup, filters, constants
