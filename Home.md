@@ -34,9 +34,9 @@ import {  } from "https://deno.land/x/mapkey@0.1.0/src/exports.ts"
 ```
 
 # Functions and Documentation
-## despawner
+## Despawner
 
-despawner will take the selected environment pieces from your array and move them out of the player's sight with the capability to exclude environment pieces from your original array and completely despawn your selected environment pieces if you would rather do it that way.
+Despawner will take the selected environment pieces from your array and move them out of the player's sight with the capability to exclude environment pieces from your original array and completely despawn your selected environment pieces if you would rather do it that way.
 
 ### Example
 ```ts
@@ -51,7 +51,7 @@ ds.hardDespawn = [
 ]
 ds.push();
 ```
-this will move all environment pieces to -9999 on all axis, it will then restore the sun's original position, allowing for mass environment removal with small amounts of compensation to restore a non duplicated object's position.  Finally `despawn()` is essentially a push method
+This will move all environment pieces to -9999 on all axis, it will then restore the moon's original position, allowing for mass environment removal with small amounts of compensation to restore a non-duplicated object's position.
 ### Parameters
 | Parameter        | type                        | description                                                                                                                                                                                       |
 |------------------|-----------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -61,19 +61,19 @@ this will move all environment pieces to -9999 on all axis, it will then restore
 | `hardDespawn()`  | `string[]`                  | set sleeted environment peice to `active = false`  |
 
 #### AdvancedDespawner
-advanced despawner is a subset class of the original despawner which allows you to select different lookup methods for each environment piece.
+Advanced despawner is a subset class of the original despawner, allowing you to select different lookup methods for each environment piece.
 ##### example:
 ```js
-const ds = new advDespawner([["Sun", "Moon"], "Contains"])
+const ds = new advDespawner([[["Sun", "Moon"], "Contains"], [["t\\.\\[\\d+\\]\\w+Place$"], "Regex"]])
 ds.hardDespawn = true; //boolean
 ds.push();
 ```
 #### Params
 | Param         | Type                   | description                                                               |
 |---------------|------------------------|---------------------------------------------------------------------------|
-| `despawn`     | [`string[]`, `LOOKUP`] | select lookup methods for multiple arrays of ids to despawn               |
-| `hardDespawn` | `boolean`              | set all selected pieces to `.active = false` not allowing for farther use |
-| `restore`     | [`string[]`, `LOOKUP`] | restore any peices from being despawned with position or `active = false` |
+| `despawn`     | [`string[]`, `LOOKUP`][] | select lookup methods for multiple arrays of ids to despawn               |
+| `hardDespawn` | `boolean`                | set all selected pieces to `.active = false` not allowing for farther use |
+| `restore`     | [`string[]`, `LOOKUP`][] | restore any peices from being despawned with position or `active = false` |
 
 ## Player Animation
 `playerAnim` is a class allowing to move and rotate the player while simultaneously parenting the notes to make them follow the players movement and rotation, you can also assign extra tracks to the player or the notes, allowing for notemods and small player movements while moving the player.
