@@ -200,7 +200,7 @@ This one can get a little confusing so let me explain - this will add a primary 
 
 ## Filters
 Filters are functions similar to `notesBetween` allowing you to filter environment and geometry pieces based on certain properties.
-### geometry filter
+### Geometry filter
 ```ts
 filterGeometry(
    "track",
@@ -217,7 +217,7 @@ This will filter geometry with track `"sickTrackBruh"` and assign it to position
 | `property` | `GEO_FILTER_PROPS`             | the property to filter your geometry with      |
 | `value`    | `number[] \| string \| number` | the value to filter your geometry with         |
 | `forEach`  | `(x: Geometry) => void`        | the modifications to filtered Geometry objects |
-### Environment
+### Environment filter
 ```ts
 filterEnvironment(
    "track",
@@ -232,11 +232,11 @@ This will filter environment pieces with track `"lessSickTrackBruh"` assigning t
 | Param      | Type                           | description                                       |
 |------------|--------------------------------|---------------------------------------------------|
 | `property` | `ENV_FILTER_PROPS`             | the property to filter your environment with      |
-| `value`    | `number[] | string | number`   | the value to filter your environment with         |
+| `value`    | `number[] \| string \| number` | the value to filter your environment with         |
 | `forEach`  | `(x: Environment) => void`     | the modifications to filtered environment objects |
 
-## shape generator
-Shape generator will make a shape with customizable sides, radius. position, scale and rotation
+## Shape generator
+Shape generator will make a shape with customizable sides, radius, position, scale and rotation.
 ### Example
 ```ts
 const tri = new shapeGenerator("water")
@@ -263,7 +263,7 @@ tri.push()
 | `iterateTrack` | `boolean` | Changes the track value for each piece of the shape                                      |
 
 ## Builders
-Builders are essentially an alternative syntax for compatible classes, using custom types to allow for named params.
+Builders are essentially an alternative syntax for compatible classes, using custom types to allow for named parameters.
 ### despawnerBuilder
 ```ts
 new despawnerBuilder({
@@ -342,7 +342,7 @@ new notePathBuilder({
 | `timeEnd`  | `number`            | the time to stop applying modifications to left and right notes |
 | `forLeft`  | `(l: Note) => void` | the modifications to apply left notes                           |
 | `forRight` | `(r: Note) => void` | the modifications to apply to right notes                       |
-### player anim builder
+### Player anim builder
 ```ts
 new playerAnimBuilder({
    time: 0,
@@ -359,7 +359,7 @@ new playerAnimBuilder({
 | `rotation?`    | `KeyframesVec3` | the rotation animation of the player animation |
 | `playerTrack?` | `string`        | the extra track to assign the player to        |
 | `noteTrack?`   | `string`        | the extra track to assign the notes to         |
-### shape builder
+### Shape builder
 ```ts
 new shapeBuilder({
    material: "water", // map geomaterial
@@ -383,21 +383,21 @@ new shapeBuilder({
 | `track`        | `string`  | the track to assign the shape to                                                         |
 | `iterateTrack` | `boolean` | Changes the track value for each piece of the shape                                      |
 ## Constants
-Map Key offers a variety of constants ranging from environment IDs to ligthtypes for ReMappers dumb lightType system
+Map Key offers a variety of constants ranging from environment IDs to light types for ReMapper's dumb lightType system.
 ### Environment IDS
 ```ts
 const env = new Environment(Env.gaga.Lightning, "Regex")
 ```
-all environment constants will use regex just like ReMappers
+All environment constants will use regex just like ReMapper's.
 ### Colors
 ```ts
 const note = new Note()
 note.color = colors.pink
 ```
-Map Key offers color constants compatible with the rgb function (0 - 255) and with normal Beat Saber colors compatible with ReMapper
+Map Key offers color constants compatible with the RGB function (0 - 255) and with normal Beat Saber colors compatible with ReMapper.
 ### lightTypes
 ```ts
 const light = new Environment("FrontLaser$", "Regex")
 light.lightType = lightTypes.ringLights // returns 1
 ```
-light types will help with the cross between numbers and light lane names in ReMapper
+Light types will help with the cross between numbers and light lane names in ReMapper.
