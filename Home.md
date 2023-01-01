@@ -226,6 +226,14 @@ filterEnvironment(
    }
 )
 ```
+This will filter environment pieces with track `"lessSickTrackBruh"` assigning them to position `[0, 1, 0]`
+### Params
+| Param      | Type                           | description                                       |
+|------------|--------------------------------|---------------------------------------------------|
+| `property` | `ENV_FILTER_PROPS`             | the property to filter your environment with      |
+| `value`    | `number[] | string | number`   | the value to filter your environment with         |
+| `forEach`  | `(x: Environment) => void`     | the modifications to filtered environment objects |
+
 ## shape generator
 Shape generator will make a shape with customizable sides, radius. position, scale and rotation
 ### Example
@@ -252,16 +260,9 @@ tri.push()
 | `innercorners` | `boolean` | Changes the way that corners are joined. Triangles look better (imo) with inner corners. |
 | `track`        | `string`  | the track to assign the shape to                                                         |
 | `iterateTrack` | `boolean` | Changes the track value for each piece of the shape                                      |
-this will filter environment pieces with track `"lessSickTrackBruh"` assigning them to position `[0, 1, 0]`
-### Params
-| Param      | Type                           | description                                       |
-|------------|--------------------------------|---------------------------------------------------|
-| `property` | `ENV_FILTER_PROPS`             | the property to filter your environment with      |
-| `value`    | `number[] | string | number`   | the value to filter your environment with         |
-| `forEach`  | `(x: Environment) => void`     | the modifications to filtered environment objects |
 
 ## Builders
-builders are essentially an alternative syntax for compatible classes, using custom types to allow for named params.
+Builders are essentially an alternative syntax for compatible classes, using custom types to allow for named params.
 ### despawnerBuilder
 ```ts
 new despawnerBuilder({
