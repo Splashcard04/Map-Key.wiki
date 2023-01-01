@@ -15,7 +15,7 @@ You can also import everything like this:
 ```ts
 import * as mk from "https://deno.land/x/mapkey@0.1.0/src/exports.ts"
 ```
-this isnt recommended though, because you will have to prefix everything with `mk`
+this isnt recommended though, because you will have to prefix everything with `mk`.
 
 ```ts
 new mk.despawner()
