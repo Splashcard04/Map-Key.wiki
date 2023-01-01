@@ -22,7 +22,7 @@ new mk.despawner()
 ```
 
 ## Map Versions
-Note that map key is a tool for Beatmaps v3 and only supports ReMapper v3 at this time, to use a v2 version of ReMapper import from this link
+Note that map key is a tool for Beatmaps v3 and only supports ReMapper v3 at this time, to use a v2 version of ReMapper import from this link:
 ```powershell
 import {  } from "https://deno.land/x/enviromodder@5.0.0/src/exports.ts"
 ```
