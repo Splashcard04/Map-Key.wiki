@@ -3,14 +3,15 @@ Map key is a library of functions designed to extend [ReMapper](https://github.c
 
 # Documentation
 ### importing
+A basic import statement for Map Key looks like this:
 ```ts
 import { } from "https://deno.land/x/mapkey@0.1.0/src/exports.ts"
 ```
-you can add classes and functions to the import just like this
+You can add classes and functions to the import just like this:
 ```ts
 import { despawner, noteFilter, lightGroup } from "https://deno.land/x/mapkey@0.1.0/src/exports.ts"
 ```
-you can also import everything
+You can also import everything like this:
 ```ts
 import * as mk from "https://deno.land/x/mapkey@0.1.0/src/exports.ts"
 ```
