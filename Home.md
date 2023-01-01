@@ -171,7 +171,232 @@ LR.push();
 | `timeEnd`      | `number`            | the time to stop applying modifications to split notes  |
 | `forNoteLeft`  | `(n: Note) => void` | the modifications to left notes                         |
 | `forNoteRight` | `(n: Note) => void` | the modifications to right notes                        |
+## Laser Group
+laser group allows you to add a primary group of your model scene with customizable lightID and type
+### Example
+```ts
+const group = new laserGroup(new Environment("LightingWithTarget", "EndsWith"))
+group.amount = 12
+group.blenderMatName = "Lightning"
+group.lightID = 101
+group.lightType = 0
+group.addGroup = {
+   true,
+   scene
+}
+```
+This one can get a little confusing so let me explain - this will add a primary group to your scene with customizable lightID, lightType and blender material name.  This will help you with lighting your lasers by adding a number after your material ie: `Lighting1` which will be assigned to the 1st available interval to your assigned lightID meaning you no longer have to guess which light is which.
+### Params
+| Param            | Type                           | description                                                              |
+|------------------|--------------------------------|--------------------------------------------------------------------------|
+| `object`         | `GroupObjectTypes`             | the object (laser) of your added group, Environment or geometry          |
+| `ammount`        | `number`                       | the amount of lasers placed in blender with the material name            |
+| `blenderMatName` | `string`                       | the name of the material assigned in blender (without the added numbers) |
+| `lightID`        | `number`                       | the minimum light id of the 1st laser                                    |
+| `lightType?`     | `number`                       | the light type of the assigned lasers                                    |
+| `addGroup?`      | `{boolean, ModelScene, Vec3?}` | add as a primary group?, scene name, transform for object                |
 
+## filters
+filters are functions similar to `notesBetween` allowing to filter environment and geometry
+### geometry filter
+```ts
+filterGeometry(
+   "track",
+   "sickTrackBruh",
+   x = > {
+      x.position = [0, 0, 0]
+   }
+)
+```
+this will filter geometry with track `"sickTrackBruh"` and assign it to position `[0, 0, 0]`
+### Params
+| Param      | Type                           | description                                    |
+|------------|--------------------------------|------------------------------------------------|
+| `property` | `GEO_FILTER_PROPS`             | the property to filter your geometry with      |
+| `value`    | `number[] \| string \| number` | the value to filter your geometry with         |
+| `forEach`  | `(x: Geometry) => void`        | the modifications to filtered Geometry objects |
+### Environment
+```ts
+filterEnvironment(
+   "track",
+   "lessSickTrackBruh",
+   x => {
+      x.position = [0, 1, 0]
+   }
+)
+```
+## shape generator
+shape generator will make a shape with customizable sides, radius. position, scale and rotation
+### Example
+```ts
+const tri = new shapeGenerator("water")
+tri.sides = 3
+tri.radius = 6
+tri.position = [0, 0, 10]
+tri.scale = [1, 1, 1]
+tri.rotation = [0, 0, 0]
+tri.innercorners = true
+tri.push()
+```
 
+### Params
+| Param          | Type      | description                                                                              |
+|----------------|-----------|------------------------------------------------------------------------------------------|
+| `material`     | `string`  | the map geomaterial of your shape                                                        |
+| `sides`        | `number`  | the number of sides of the shape                                                         |
+| `radius`       | `number`  | the radius of the shape                                                                  |
+| `position`     | `Vec3`    | the position of the shape                                                                |
+| `scale`        | `Vec3`    | the scale of the shape                                                                   |
+| `rotation`     | `Vec3`    | the rotation of the shape                                                                |
+| `innercorners` | `boolean` | Changes the way that corners are joined. Triangles look better (imo) with inner corners. |
+| `track`        | `string`  | the track to assign the shape to                                                         |
+| `iterateTrack` | `boolean` | Changes the track value for each piece of the shape                                      |
+this will filter environment pieces with track `"lessSickTrackBruh"` assigning them to position `[0, 1, 0]`
+### Params
+| Param      | Type                           | description                                       |
+|------------|--------------------------------|---------------------------------------------------|
+| `property` | `ENV_FILTER_PROPS`             | the property to filter your environment with      |
+| `value`    | `number[] | string | number`   | the value to filter your environment with         |
+| `forEach`  | `(x: Environment) => void`     | the modifications to filtered environment objects |
+
+## Builders
+builders are essentially an alternative syntax for compatible classes, using custom types to allow for named params.
+### despawnerBuilder
+```ts
+new despawnerBuilder({
+   lookup: "Contains",
+   ids: [
+      "Environment"
+   ],
+   restore: [
+      "BackLasers"
+   ]
+}).push();
+```
+#### Params
+| Param          | Type       | description                        |
+|----------------|------------|------------------------------------|
+| `lookup`       | `LOOKUP`   | the lookup method to select pieces |
+| `ids`          | `string[]` | the ids to despawn                 |
+| `hardDespawn?` | `string[]` | the ids to set to `active = false` |
+| `restore`      | `string[]` | the ids to prevent from despawning |
+
+### Material Builder
+```ts
+new materialBuilder({
+   name: "water",
+   material: { shader: "WaterfallMirror" },
+   addGroup = {
+       addGroup: true,
+       sceneName: scene,
+      blenderMatName: "water",
+      geoType: "Sphere"
+   }
+}).push();
+```
+#### Params
+| Param       | Type                                    | description                                                                  |
+|-------------|-----------------------------------------|------------------------------------------------------------------------------|
+| `name`      | `string`                                | the name of the created matreal                                              |
+| `material`  | `RawGeometryMaterial`                   | the material settings of the geometry                                        |
+| `addGroup?` | `boolean, ModelScene, string, GEO_TYPE` | add a primary group?, model scene name, blender material name, geometry type |
+### note filter builder
+```ts
+new noteFilterBuilder({
+   positions: [[0, 0], [0, 1], [0, 2]],
+   time: 0,
+   timeEnd: 10,
+   forNote: n => {
+      n.animate.dissolve = [[0, 0], [1, 0.5]]
+   }
+}).push();
+
+#### Params
+| Param       | Type                 | description                                                |
+|-------------|----------------------|------------------------------------------------------------|
+| `positions` | `[number, number][]` | the selected positions to filter to                        |
+| `time`      | `number`             | the time to start applying modifications to filtered notes |
+| `timeEnd`   | `number`             | the time to stop applying modifications to filtered notes  |
+| `forNote`   | `(n: Note) => void`  | the modifications to apply to filtered notes               |
+
+### note path builder
+```ts
+new notePathBuilder({
+   time: 10,
+   timeEnd: 20,
+   left: l => {
+      l.animate.dissolve = [[0, 0], [0, 0.5]]
+   }
+   right: r => {
+      r.animate.dissolve = [[0, 0], [0, 0.5]]
+   }
+})
+```
+#### Params
+| Param      | Type                | description                                                     |
+|------------|---------------------|-----------------------------------------------------------------|
+| `time`     | `number`            | the time to start applying custom data to left and right notes  |
+| `timeEnd`  | `number`            | the time to stop applying modifications to left and right notes |
+| `forLeft`  | `(l: Note) => void` | the modifications to apply left notes                           |
+| `forRight` | `(r: Note) => void` | the modifications to apply to right notes                       |
+### player anim builder
+```ts
+new playerAnimBuilder({
+   time: 0,
+   timeEnd: 10,
+   position: [[0, 0, 0, 0], [0, 10, 0, 1]
+}).push();
+```
+#### Params
+| Param          | Type            | description                                    |
+|----------------|-----------------|------------------------------------------------|
+| `time`         | `number`        | the time to start the player animation         |
+| `timeEnd`      | `number`        | the time to stop the player animation          |
+| `position?`    | `KeyfamesVec3`  | the position animation of the player animation |
+| `rotation?`    | `KeyframesVec3` | the rotation animation of the player animation |
+| `playerTrack?` | `string`        | the extra track to assign the player to        |
+| `noteTrack?`   | `string`        | the extra track to assign the notes to         |
+### shape builder
+```ts
+new shapeBuilder({
+   material: "water", // map geomaterial
+   sides: 6,
+   radius: 3,
+   position: [0, 0, 0],
+   scale: [1, 1, 1],
+   rotation: [0, 90, 0]
+}).push();
+```
+### Params
+| Param          | Type      | description                                                                              |
+|----------------|-----------|------------------------------------------------------------------------------------------|
+| `material`     | `string`  | the map geomaterial of your shape                                                        |
+| `sides`        | `number`  | the number of sides of the shape                                                         |
+| `radius`       | `number`  | the radius of the shape                                                                  |
+| `position`     | `Vec3`    | the position of the shape                                                                |
+| `scale`        | `Vec3`    | the scale of the shape                                                                   |
+| `rotation`     | `Vec3`    | the rotation of the shape                                                                |
+| `innercorners` | `boolean` | Changes the way that corners are joined. Triangles look better (imo) with inner corners. |
+| `track`        | `string`  | the track to assign the shape to                                                         |
+| `iterateTrack` | `boolean` | Changes the track value for each piece of the shape                                      |
+## Constants
+Map Key offers a variety of constants ranging from environment IDs to ligthtypes for ReMappers dumb lightType system
+### Environment IDS
+```ts
+const env = new Environment(Env.gaga.Lightning, "Regex")
+```
+all environment constants will use regex just like ReMappers
+### Colors
+```ts
+const note = new Note()
+note.color = colors.pink
+```
+Map Key offers color constants compatible with the rgb function (0 - 255) and with normal Beat Saber colors compatible with ReMapper
+### lightTypes
+```ts
+const light = new Environment("FrontLaser$", "Regex")
+light.lightType = lightTypes.ringLights // returns 1
+```
+light types will help with the cross between numbers and light lane names in ReMapper
 # Unfinished
-Filters, LaserGroup, filters, constants
+ builders
