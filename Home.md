@@ -28,9 +28,9 @@ import {  } from "https://deno.land/x/enviromodder@5.0.0/src/exports.ts"
 ```
 **There ARE broken functions in this version** but it is currently the most compatible with Beatmaps v2
 
-if you would like to use ReMapper 3.0.0 use this link:
+If you would like to use ReMapper 3.0.0 use this link:
 ```powershell
-import {  } from "https://deno.land/x/mapkey@0.0.3/src/exports.ts"
+import {  } from "https://deno.land/x/mapkey@0.1.0/src/exports.ts"
 ```
 
 # Functions and Documentation
