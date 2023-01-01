@@ -399,5 +399,3 @@ const light = new Environment("FrontLaser$", "Regex")
 light.lightType = lightTypes.ringLights // returns 1
 ```
 light types will help with the cross between numbers and light lane names in ReMapper
-# Unfinished
- builders
