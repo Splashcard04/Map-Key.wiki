@@ -23,13 +23,13 @@ new mk.despawner()
 
 ## Map Versions
 Note that map key is a tool for Beatmaps v3 and only supports ReMapper v3 at this time, to use a v2 version of ReMapper import from this link:
-```powershell
+```ts
 import {  } from "https://deno.land/x/enviromodder@5.0.0/src/exports.ts"
 ```
 **There ARE broken functions in this version** but it is currently the most compatible with Beatmaps v2
 
 If you would like to use ReMapper 3.0.0 use this link:
-```powershell
+```ts
 import {  } from "https://deno.land/x/mapkey@0.1.0/src/exports.ts"
 ```
 
@@ -311,7 +311,7 @@ new noteFilterBuilder({
       n.animate.dissolve = [[0, 0], [1, 0.5]]
    }
 }).push();
-```
+
 #### Params
 | Param       | Type                 | description                                                |
 |-------------|----------------------|------------------------------------------------------------|
