@@ -97,7 +97,7 @@ anim.push();
 | `playerTrack` | `string`        | the extra player track to assign the player to       |
 | `noteTrack`   | `string`        | the extra note track to assign the parented notes to |
 
-## geometry material
+## Geometry material
 `geoMaterial` is a class allowing to make map geometry materials and add them to a primary group of your Model Scene much faster
 ### example
 ```js
@@ -172,6 +172,7 @@ LR.push();
 | `timeEnd`      | `number`            | the time to stop applying modifications to split notes  |
 | `forNoteLeft`  | `(n: Note) => void` | the modifications to left notes                         |
 | `forNoteRight` | `(n: Note) => void` | the modifications to right notes                        |
+
 ## Laser Group
 laser group allows you to add a primary group of your model scene with customizable lightID and type
 ### Example
@@ -197,8 +198,8 @@ This one can get a little confusing so let me explain - this will add a primary 
 | `lightType?`     | `number`                       | the light type of the assigned lasers                                    |
 | `addGroup?`      | `{boolean, ModelScene, Vec3?}` | add as a primary group?, scene name, transform for object                |
 
-## filters
-filters are functions similar to `notesBetween` allowing to filter environment and geometry
+## Filters
+Filters are functions similar to `notesBetween` allowing you to filter environment and geometry pieces based on certain properties.
 ### geometry filter
 ```ts
 filterGeometry(
@@ -209,7 +210,7 @@ filterGeometry(
    }
 )
 ```
-this will filter geometry with track `"sickTrackBruh"` and assign it to position `[0, 0, 0]`
+This will filter geometry with track `"sickTrackBruh"` and assign it to position `[0, 0, 0]`
 ### Params
 | Param      | Type                           | description                                    |
 |------------|--------------------------------|------------------------------------------------|
