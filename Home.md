@@ -227,7 +227,7 @@ filterEnvironment(
 )
 ```
 ## shape generator
-shape generator will make a shape with customizable sides, radius. position, scale and rotation
+Shape generator will make a shape with customizable sides, radius. position, scale and rotation
 ### Example
 ```ts
 const tri = new shapeGenerator("water")
