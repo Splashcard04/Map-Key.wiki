@@ -71,9 +71,9 @@ ds.push();
 #### Params
 | Param         | Type                   | description                                                               |
 |---------------|------------------------|---------------------------------------------------------------------------|
-| `despawn`     | [`string[]`, `LOOKUP`][] | select lookup methods for multiple arrays of ids to despawn               |
+| `despawn`     | `[string[], LOOKUP][]` | select lookup methods for multiple arrays of ids to despawn               |
 | `hardDespawn` | `boolean`                | set all selected pieces to `.active = false` not allowing for farther use |
-| `restore`     | [`string[]`, `LOOKUP`][] | restore any peices from being despawned with position or `active = false` |
+| `restore`     | `[string[], LOOKUP][]` | restore any peices from being despawned with position or `active = false` |
 
 ## Player Animation
 `playerAnim` is a class allowing to move and rotate the player while simultaneously parenting the notes to make them follow the players movement and rotation, you can also assign extra tracks to the player or the notes, allowing for notemods and small player movements while moving the player.
