@@ -5,15 +5,15 @@ Map key is a library of functions designed to extend [ReMapper](https://github.c
 ### importing
 A basic import statement for Map Key looks like this:
 ```ts
-import { } from "https://deno.land/x/mapkey@0.1.0/src/exports.ts"
+import { } from "https://deno.land/x/mapkey@0.2.0/src/exports.ts"
 ```
 You can add classes and functions to the import just like this:
 ```ts
-import { despawner, noteFilter, lightGroup } from "https://deno.land/x/mapkey@0.1.0/src/exports.ts"
+import { despawner, noteFilter, lightGroup } from "https://deno.land/x/mapkey@0.2.0/src/exports.ts"
 ```
 You can also import everything like this:
 ```ts
-import * as mk from "https://deno.land/x/mapkey@0.1.0/src/exports.ts"
+import * as mk from "https://deno.land/x/mapkey@0.2.0/src/exports.ts"
 ```
 this isnt recommended though, because you will have to prefix everything with `mk`.
 
@@ -30,7 +30,7 @@ import {  } from "https://deno.land/x/enviromodder@5.0.0/src/exports.ts"
 
 If you would like to use ReMapper 3.0.0 use this link:
 ```ts
-import {  } from "https://deno.land/x/mapkey@0.1.0/src/exports.ts"
+import {  } from "https://deno.land/x/mapkey@0.2.0/src/exports.ts"
 ```
 
 # Functions and Documentation
