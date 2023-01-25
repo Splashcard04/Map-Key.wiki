@@ -53,7 +53,7 @@ ds.push();
 ```
 This will move all environment pieces to -9999 on all axis, it will then restore the moon's original position, allowing for mass environment removal with small amounts of compensation to restore a non-duplicated object's position.
 ### Parameters
-| Parameter        | type                        | description                                                                                                                                                                                       |
+| Parameter        | type                        | Description                                                                                                                                                                                       |
 |------------------|-----------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `lookup`         | `rm.LOOKUP` (lookup method) | the lookup method to find your IDs to despawn and exclude                                                                                                                                         |
 | `ids`            | `string[]`                  | an array of environment IDs to despawn (hint, use `"Enviornment"` and `"Contains"` to despawn an entire environment                                                                               |
@@ -69,7 +69,7 @@ ds.hardDespawn = true; //boolean
 ds.push();
 ```
 #### Params
-| Param         | Type                   | description                                                               |
+| Param         | Type                   | Description                                                               |
 |---------------|------------------------|---------------------------------------------------------------------------|
 | `despawn`     | `[string[], LOOKUP][]` | select lookup methods for multiple arrays of ids to despawn               |
 | `hardDespawn` | `boolean`                | set all selected pieces to `.active = false` not allowing for farther use |
@@ -79,27 +79,91 @@ ds.push();
 `playerAnim` is a class allowing to move and rotate the player while simultaneously parenting the notes to make them follow the players movement and rotation, you can also assign extra tracks to the player or the notes, allowing for notemods and small player movements while moving the player.
 ### Example
 ```js
-const anim = new playerAnim(0, 50, [
-   [0, 0, 0, 0], [0, 10, 0, 0.5, "easeOutSine"], [0, 0, 0, 1, "easeInOutQuad]
-])
-anim.rotate = [[0, 0, 0, 0], [0, 0, 0, 1]]
+const anim = new playerAnim(0, 50, player => {
+	player.animate.position = [[0,0,0,0],[0,100,100,1]];
+	player.animate.rotation = [[10,0,0,0],[0,0,0,1,"easeInOutSine]]	
+})
 anim.playerTrack = "player"
 anim.noteTrack = "notes"
 anim.push();
 ```
 ### Params
-| Param         | Type            | description                                          |
+| Param         | Type            | Description                                          |
 |---------------|-----------------|------------------------------------------------------|
-| `time`        | `number`        | the time to start animating the player               |
-| `timeEnd`     | `number`        | the time to end the player animation                 |
-| `position`    | `KeyframesVec3` | the positions to assign the player to                |
-| `rotation`    | `KeyframesVec3` | the rotations to assign the player to                |
-| `playerTrack` | `string`        | the extra player track to assign the player to       |
-| `noteTrack`   | `string`        | the extra note track to assign the parented notes to |
+| `time`        | `number`        | The time to start animating the player.               |
+| `timeEnd`     | `number`        | The time to end the player animation.                 |
+| `animation` | `(x: CustomEventInternals.AnimateTrack) => void`| The animation to apply to the player.|
+| `playerTrack` | `string`        | The extra player track to assign the player to.       |
+| `noteTrack`   | `string`        | The extra note track to assign the parented notes to. |
+
+## Events
+There are a few classes to help with creating and modifying events.
+### Light Gradient
+`lightGradient` is a class that helps with creating color gradients for lights over a period of time.
+### Example
+```js
+new lightGradient(0, 32, 0, [[1, 0, 0, 1], [0, 1, 0, 1], [1, 0, 1, 1]], "HSV", "easeInOutExpo").push()
+```
+Or referenced as a variable.
+```js
+const gradient = new lightGradient(0, 32);
+gradient.colors = [[1, 0, 0, 1], [0, 1, 0, 1], [1, 0, 1, 1]];
+gradient.push()
+```
+### Params
+| Param       | Type                                    | Description                                                         |
+|-------------|-----------------------------------------|---------------------------------------------------------------------|
+| `time`      | `number`                                | When to start the gradient                                    |
+| `duration`  | `number`                   | The duration of the gradient.                        |
+| `type` | `number` | The lightType for the events
+| `colors` | `ColorType[]` | The colors to include in the gradient.|
+| `lerpType` | `"HSV" | "RGB"` | The lerp type to use on each color in the gradient.|
+|`easing`|`EASE`|The easing to use on each color in the gradient.|
+
+### Lerp Gradient
+`lerpGradient` is a class that helps to return rgb colors that lerp a hue gradient.
+### Example
+```js
+const wall = new Wall()
+const col = new lerpGradient([0, 1, 1, 1], 20)
+for(let i = 0; i < 20; i++) {
+	wall.color = col.export(i)
+	wall.push()
+}
+```
+### Params
+| Param         | Type            | Description                                          |
+|---------------|-----------------|------------------------------------------------------|
+| `startingColor`        | `ColorType`        | The starting color to begin from. Uses HSV color type.               |
+| `loopPoint`     | `number`        | The number of repeats before returning to the original color.|
+## Export User Shared Environment
+`exportShareableEnv` is a function that can be run at the end of your script to export all the environments (and optionally, events) to a shareable environment file.
+### Example
+```js
+exportShareableEnv({
+	name: "A cool environment",
+	author: "Me",
+	copyLightEvents: "Events At beat 0",
+	features: {
+		useChromaEvents: true
+	}
+})
+```
+### Params
+|Param|Type|Description|
+|--------|------------|--------|
+|`settings.name`|`string`|The name for the environment and environment file.|
+|`settings.author`|`string`|The author of the environment (probably you).|
+|`settings.environmentVersion`|`string` `"number.number.number"`|The version of your environment. (defaults to "0.0.1")|
+|`settings.description`|`string`|Currently unused by chroma. The description of your environment.|
+|`settings.copyLightEvents`|`"All Events"|"Events At Beat 0"`| Optional to copy lighting events from the map to your env.|
+|`settings.features.forceEffectsFilter`| `"AllEffects"|"StrobeFilter"|"NoEffects"`| Suggests the effectsFilter to be used with the env.|
+|`settings.features.useChromaEvents`|`boolean`|Suggests the chromaEvents setting to be used with the env.|
+|`settings.features.basicBeatMapEvents`|`Json[]`|The raw json of basic lighting events to be loaded with your env. `copyLightEvents` is the better alternative to this.|
 
 ## Geometry material
 `geoMaterial` is a class allowing to make map geometry materials and add them to a primary group of your Model Scene much faster
-### example
+### Example
 ```js
 const water = new geoMaterial("water")
 water.material = { shader: "BillieWater" }
@@ -115,42 +179,31 @@ water.addGroup = {
 |-------------|-----------------------------------------|---------------------------------------------------------------------|
 | `name`      | `string`                                | the name of the geoMaterial name                                    |
 | `material`  | `RawGeometryMaterial`                   | the material settings of the geometry object                        |
-| `addGroup?` | `boolean, ModelScene, string, GEO_TYPE` | the settings for adding a primary group with your geometry material |\
-## Multi Environment
-`multiEnv` allows for essentially a ReMapper Environment statement which uses multiple lookup methods to select multiple environment pieces
-### Example
-```js
-const menv = new multiEnv([
-   ["Sun", "Contains"],
-   ["Moon$", "Regex"]
-], x => {
-  x.active = false
-})
-menv.push();
-```
-### Params
-| Param     | Type                       | description                                          |
-|-----------|----------------------------|------------------------------------------------------|
-| `ids`     | `[string, LOOKUP][]`       | the ids and lookup methods in an array for selection |
-| `forEach` | `(x: Environment) => void` | the modifications for the selected pieces            |
+| `addGroup?` | `boolean, ModelScene, string, GEO_TYPE` | the settings for adding a primary group with your geometry material |
 
-## noteFilter
-`noteFilter` is a class which allows you to filter notes between any amount of positions (x, y) or (lineIndex, lineLayer)
+## Multi Environment
+`multiEnv` allows for essentially a ReMapper Environment statement which uses multiple lookup methods to select multiple environment pieces.
 ### Example
 ```js
-const fil = new noteFilter(0, 10, [
-   [0, 0], [0, 1], [0, 2]
-] n => {
-  n.animate.dissolve = [[0, 0], [1, 0.5]]
+const menv = new multiEnv()
+menv.contains = ["PlayersPlace","PillarL"];
+menv.regex = ["Clouds$"];
+menv.push(env => {
+	env.position = [0,10,100]
+	env.scale = [0.5,0.5,0.5]
 })
-fil.push();
 ```
 ### Params
-| Param     | Type                | description                                                |
-|-----------|---------------------|------------------------------------------------------------|
-| `time`    | `number`            | the time to start applying modifications to filtered notes |
-| `timeEnd` | `number`            | the time to stop applying modifications to filtered notes  |
-| `forNote` | `(n: Note) => void` | the modifications to filtered notes                        |
+| Param     | Type                       | Description                                          |
+|-----------|----------------------------|------------------------------------------------------|
+| `contains`     | `string[]`       | The ids to use Contains lookup for. |
+|`regex`|`string[]`| The ids to use Regex lookup for.|
+|`endsWith`|`string[]`|The ids to use EndsWith lookup for.|
+|`exact`|`string[]`|The ids to use Exact lookup for.|
+The `push()` method also requires a parameter.
+|Param|Type|Description|
+|-------|------|------|
+|`forEnv`|`(x: Environment) => void`|What to execute for each environment piece.|
 
 ## Left Right Notes
 `noteSplit` is a class allowing to split the left and the right notes and applying custom data and modifications to each
@@ -229,12 +282,26 @@ filterEnvironment(
 ```
 This will filter environment pieces with track `"lessSickTrackBruh"` assigning them to position `[0, 1, 0]`
 ### Params
-| Param      | Type                           | description                                       |
+| Param      | Type                           | Description                                       |
 |------------|--------------------------------|---------------------------------------------------|
 | `property` | `ENV_FILTER_PROPS`             | the property to filter your environment with      |
 | `value`    | `number[] \| string \| number` | the value to filter your environment with         |
 | `forEach`  | `(x: Environment) => void`     | the modifications to filtered environment objects |
-
+### Note Filter
+```js
+filterNotes(
+	"x",
+	"0",
+	note => {
+		note.animate.localRotation = [[0,0,90,0],[0,0,0,0.5,"easeOutExpo"]]
+})
+```
+### Params
+|Param|Type|Description|
+|-----|-----|----|
+|`property`|`NOTE_FILTER_PROPS | rotation | localRotation`|The property to check for on each note. This can either be an auto-fill property like "position", or it can be one of the available enums (like rotation.x).|
+|`value`|`number[] | string | number | boolean`|The value that the property must be to pass.|
+|`forEach`|`(x: Note) =>  void`|What to execute for each note that passes.|
 ## Shape generator
 Shape generator will make a shape with customizable sides, radius, position, scale and rotation.
 ### Example
@@ -252,7 +319,7 @@ tri.push()
 ### Params
 | Param          | Type      | description                                                                              |
 |----------------|-----------|------------------------------------------------------------------------------------------|
-| `material`     | `string`  | the map geomaterial of your shape                                                        |
+| `material`     | `string | GeometryMaterial`  | the map geomaterial of your shape                                                        |
 | `sides`        | `number`  | the number of sides of the shape                                                         |
 | `radius`       | `number`  | the radius of the shape                                                                  |
 | `position`     | `Vec3`    | the position of the shape                                                                |
@@ -261,7 +328,20 @@ tri.push()
 | `innercorners` | `boolean` | Changes the way that corners are joined. Triangles look better (imo) with inner corners. |
 | `track`        | `string`  | the track to assign the shape to                                                         |
 | `iterateTrack` | `boolean` | Changes the track value for each piece of the shape                                      |
-
+## Note Mods
+`noteMod` is a class that helps to create quick note mods.
+### Example
+```js
+new noteMod(0,64).noteLine()
+```
+This will make all the notes from beat 0-64 have the "note line" animation.
+### Params
+|Param|Type|Description|
+|---|---|---|
+|`startTime`|`number`|The starting time of the notes, including notes on this time.|
+|`endTime`|`number`|The ending time of the notes, excluding notes on this time.\
+|`extraData`|`(x: Note) =>  void`|Anything extra to add to the notes on top of the notemods.|
+Each individual note mod may also have it's own params. If you are using VSCode, you should see a brief descrption of how to use the params in the popup window. However, all params have default values, so you don't need to specify anything if you just want the basic note mod.
 ## Builders
 Builders are essentially an alternative syntax for compatible classes, using custom types to allow for named parameters.
 ### despawnerBuilder
@@ -303,24 +383,6 @@ new materialBuilder({
 | `name`      | `string`                                | the name of the created matreal                                              |
 | `material`  | `RawGeometryMaterial`                   | the material settings of the geometry                                        |
 | `addGroup?` | `boolean, ModelScene, string, GEO_TYPE` | add a primary group?, model scene name, blender material name, geometry type |
-### note filter builder
-```ts
-new noteFilterBuilder({
-   positions: [[0, 0], [0, 1], [0, 2]],
-   time: 0,
-   timeEnd: 10,
-   forNote: n => {
-      n.animate.dissolve = [[0, 0], [1, 0.5]]
-   }
-}).push();
-```
-#### Params
-| Param       | Type                 | description                                                |
-|-------------|----------------------|------------------------------------------------------------|
-| `positions` | `[number, number][]` | the selected positions to filter to                        |
-| `time`      | `number`             | the time to start applying modifications to filtered notes |
-| `timeEnd`   | `number`             | the time to stop applying modifications to filtered notes  |
-| `forNote`   | `(n: Note) => void`  | the modifications to apply to filtered notes               |
 
 ### note path builder
 ```ts
@@ -347,7 +409,9 @@ new notePathBuilder({
 new playerAnimBuilder({
    time: 0,
    timeEnd: 10,
-   position: [[0, 0, 0, 0], [0, 10, 0, 1]
+   animation: player => {
+		player.animate.position = [[0,0,0,0],[0,10,0,1]]
+	}
 }).push();
 ```
 #### Params
@@ -355,8 +419,7 @@ new playerAnimBuilder({
 |----------------|-----------------|------------------------------------------------|
 | `time`         | `number`        | the time to start the player animation         |
 | `timeEnd`      | `number`        | the time to stop the player animation          |
-| `position?`    | `KeyfamesVec3`  | the position animation of the player animation |
-| `rotation?`    | `KeyframesVec3` | the rotation animation of the player animation |
+| `animation`| `(x: CustomEventInternals.AnimateTrack) =>  void`| The animation to apply to the player.|
 | `playerTrack?` | `string`        | the extra track to assign the player to        |
 | `noteTrack?`   | `string`        | the extra track to assign the notes to         |
 ### Shape builder
@@ -401,3 +464,63 @@ const light = new Environment("FrontLaser$", "Regex")
 light.lightType = lightTypes.ringLights // returns 1
 ```
 Light types will help with the cross between numbers and light lane names in ReMapper.
+## Misc. Features
+**Disclaimer:** This section may be incomplete as new features are added. It is recommended to explore what can be imported by MapKey and see for yourself some of the cool misc. features it has to offer.
+
+### Log Map Data
+`functionLogger` is a class that displays a brief overview of your map contents in the console.
+```js
+new functionLogger()
+```
+### Random Array
+`randArray` is a class that creates an array of random numbers with an optional seed for reproducible results.
+It has the option to produce numbers with no identical consecutives, or even no identical numbers whatsoever.
+```js
+const array = new randArray(69420, [0, 100], 100, 2).runUnique()
+```
+### Procedural Noise
+`Noise` is a class that creates a noise map with an optional seed for reproducible results. Noise values range from roughly -0.9 to 0.9. It can then be used to create 2d, 3d, or 4d noise.
+```js
+const noise = new Noise()
+console.log(noise.point2d([1,0]))
+```
+### Seeded RNG
+`seedRNG` is a function that returns a random number with an optional seed for reproducible results.
+```js
+console.log(seedRNG(0,10,"a cool seed, can also be a number"))
+```
+### Log Functions
+`logFunctions` is a function that can be run at the top of your map script to console log MapKey events as they are executed.
+### RGB converter
+`rgb` is a function that easily converts gamma rgb to linear rgb. i.e., rgb with values from 0 to 255, into rgb with values from 0 to 1.
+```js
+console.log(rgb(colors.rgb.coral))
+```
+### All Between
+`allBetween` is a function that works exactly the same as ReMapper's `notesBetween` function. Except it runs for notes, arcs, and chains all in one.
+```js
+allBetween(0,10,n =>{
+	n.animate.rotation = [[0,0,90,0],[0,0,0,0.5]]
+})
+```
+### Blender Frame Math
+`blenderFrameMath` is a class that helps with the math of lining up nblender animations to a map.
+```js
+new blenderFrameMath(120,64,24).totalFramesInBlender()
+```
+### Copy Map folder
+`copytodir` is a function that copies the contents of the map folder to another location (most likely your beat saber map folder).
+```js
+copytodir(["ExpertPlusStandard.dat"], "Beat Saber folder")
+```
+### Vector Math
+A few functions to help with basic vector math.
+|Function Name|Description|
+|---|---|
+|`vectorMagnitude` |Finds the magnitude of a given vector.|
+|`vectorUnit`|Finds the unit vector in the same direction as a given vector.|
+### Point Rotation
+`pointRotation` finds the rotation of an object at point1 so that it is facing towards point2.
+```js
+console.log(pointRotation([0, 0, 0], [0, 10, 10]))
+```
