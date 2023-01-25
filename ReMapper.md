@@ -201,7 +201,7 @@ menv.push(env => {
 |`endsWith`|`string[]`|The ids to use EndsWith lookup for.|
 |`exact`|`string[]`|The ids to use Exact lookup for.|
 
-### The `push()` method also requires a parameter.
+The `push()` method also requires a parameter.
 
 |Param|Type|Description|
 |-------|------|------|
