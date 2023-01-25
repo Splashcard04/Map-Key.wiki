@@ -506,7 +506,7 @@ allBetween(0,10,n =>{
 })
 ```
 ### Blender Frame Math
-`blenderFrameMath` is a class that helps with the math of lining up nblender animations to a map.
+`blenderFrameMath` is a class that helps with the math of lining up Blender animations to a map.
 ```js
 new blenderFrameMath(120,64,24).totalFramesInBlender()
 ```
