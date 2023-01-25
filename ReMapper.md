@@ -341,7 +341,7 @@ This will make all the notes from beat 0-64 have the "note line" animation.
 |Param|Type|Description|
 |---|---|---|
 |`startTime`|`number`|The starting time of the notes, including notes on this time.|
-|`endTime`|`number`|The ending time of the notes, excluding notes on this time.\
+|`endTime`|`number`|The ending time of the notes, excluding notes on this time.|
 |`extraData`|`(x: Note) =>  void`|Anything extra to add to the notes on top of the notemods.|
 
 Each individual note mod may also have it's own params. If you are using VSCode, you should see a brief descrption of how to use the params in the popup window. However, all params have default values, so you don't need to specify anything if you just want the basic note mod.
