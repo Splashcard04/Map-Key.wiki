@@ -117,7 +117,7 @@ gradient.push()
 | `duration`  | `number`                   | The duration of the gradient.                        |
 | `type` | `number` | The lightType for the events
 | `colors` | `ColorType[]` | The colors to include in the gradient.|
-| `lerpType` | `"HSV" | "RGB"` | The lerp type to use on each color in the gradient.|
+| `lerpType` | `"HSV"\|"RGB"` | The lerp type to use on each color in the gradient.|
 |`easing`|`EASE`|The easing to use on each color in the gradient.|
 
 ### Lerp Gradient
@@ -156,8 +156,8 @@ exportShareableEnv({
 |`settings.author`|`string`|The author of the environment (probably you).|
 |`settings.environmentVersion`|`string` `"number.number.number"`|The version of your environment. (defaults to "0.0.1")|
 |`settings.description`|`string`|Currently unused by chroma. The description of your environment.|
-|`settings.copyLightEvents`|`"All Events"|"Events At Beat 0"`| Optional to copy lighting events from the map to your env.|
-|`settings.features.forceEffectsFilter`| `"AllEffects"|"StrobeFilter"|"NoEffects"`| Suggests the effectsFilter to be used with the env.|
+|`settings.copyLightEvents`|`"All Events"\|"Events At Beat 0"`| Optional to copy lighting events from the map to your env.|
+|`settings.features.forceEffectsFilter`| `"AllEffects"\|"StrobeFilter"\|"NoEffects"`| Suggests the effectsFilter to be used with the env.|
 |`settings.features.useChromaEvents`|`boolean`|Suggests the chromaEvents setting to be used with the env.|
 |`settings.features.basicBeatMapEvents`|`Json[]`|The raw json of basic lighting events to be loaded with your env. `copyLightEvents` is the better alternative to this.|
 
@@ -299,8 +299,8 @@ filterNotes(
 ### Params
 |Param|Type|Description|
 |-----|-----|----|
-|`property`|`NOTE_FILTER_PROPS | rotation | localRotation`|The property to check for on each note. This can either be an auto-fill property like "position", or it can be one of the available enums (like rotation.x).|
-|`value`|`number[] | string | number | boolean`|The value that the property must be to pass.|
+|`property`|`NOTE_FILTER_PROPS \| rotation \| localRotation`|The property to check for on each note. This can either be an auto-fill property like "position", or it can be one of the available enums (like rotation.x).|
+|`value`|`number[] \| string \| number \| boolean`|The value that the property must be to pass.|
 |`forEach`|`(x: Note) =>  void`|What to execute for each note that passes.|
 ## Shape generator
 Shape generator will make a shape with customizable sides, radius, position, scale and rotation.
