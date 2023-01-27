@@ -321,15 +321,15 @@ tri.push()
 ### Params
 | Param          | Type      | description                                                                              |
 |----------------|-----------|------------------------------------------------------------------------------------------|
-| `material`     | `string | GeometryMaterial`  | the map geomaterial of your shape                                                        |
-| `sides`        | `number`  | the number of sides of the shape                                                         |
-| `radius`       | `number`  | the radius of the shape                                                                  |
-| `position`     | `Vec3`    | the position of the shape                                                                |
-| `scale`        | `Vec3`    | the scale of the shape                                                                   |
-| `rotation`     | `Vec3`    | the rotation of the shape                                                                |
+| `material`     | `GeometryMaterial`  | The materail to use for your shape. Can either be a raw geo material, or the name of a premade material.                                                      |
+| `sides`        | `number`  | The number of sides of the shape.                                                         |
+| `radius`       | `number`  | The radius of the shape.                                                                  |
+| `position`     | `Vec3`    | The position of the shape.                                                                |
+| `scale`        | `Vec3`    | The scale of the shape.                                                                   |
+| `rotation`     | `Vec3`    | The rotation of the shape.                                                               |
 | `innercorners` | `boolean` | Changes the way that corners are joined. Triangles look better (imo) with inner corners. |
-| `track`        | `string`  | the track to assign the shape to                                                         |
-| `iterateTrack` | `boolean` | Changes the track value for each piece of the shape                                      |
+| `track`        | `string`  | The track to assign the shape to.                                                         |
+| `iterateTrack` | `boolean` | If false, each piece of the shape will have the same track, if true they will have individual tracks.                                      |
 ## Note Mods
 `noteMod` is a class that helps to create quick note mods.
 ### Example
