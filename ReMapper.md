@@ -1,5 +1,5 @@
 # Intro
-Map key is a library of functions designed to extend [ReMapper](https://github.com/Swifter1243/ReMapper) if you don't know what that is then im sorry but this is not the tool for you.  If you do then welcome! Map Key is designed to make otherwise tedious things easier, here are a few examples:
+Map key is a library of functions designed to extend [ReMapper](https://github.com/Swifter1243/ReMapper) if you don't know what that is then I'm sorry but this is not the tool for you.  If you do then welcome! Map Key is designed to make otherwise tedious things easier, here are a few examples:
 
 # Documentation
 ### importing
@@ -56,9 +56,9 @@ This will move all environment pieces to -9999 on all axis, it will then restore
 | Parameter        | type                        | Description                                                                                                                                                                                       |
 |------------------|-----------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `lookup`         | `rm.LOOKUP` (lookup method) | the lookup method to find your IDs to despawn and exclude                                                                                                                                         |
-| `ids`            | `string[]`                  | an array of environment IDs to despawn (hint, use `"Enviornment"` and `"Contains"` to despawn an entire environment                                                                               |
+| `ids`            | `string[]`                  | an array of environment IDs to despawn (hint, use `"Environment"` and `"Contains"` to despawn an entire environment                                                                               |
 | `excludes`       | `string[]`                  | exclude anything from your original array if ids (useful for bringing back small amounts of environment pieces after despawning a lot)                                                            |
-| `hardDespawn()`  | `string[]`                  | set sleeted environment peice to `active = false`  |
+| `hardDespawn()`  | `string[]`                  | set sleeted environment piece to `active = false`  |
 
 #### AdvancedDespawner
 Advanced despawner is a subset class of the original despawner, allowing you to select different lookup methods for each environment piece.
@@ -76,7 +76,7 @@ ds.push();
 | `restore`     | `[string[], LOOKUP][]` | restore any peices from being despawned with position or `active = false` |
 
 ## Player Animation
-`playerAnim` is a class allowing to move and rotate the player while simultaneously parenting the notes to make them follow the players movement and rotation, you can also assign extra tracks to the player or the notes, allowing for notemods and small player movements while moving the player.
+`playerAnim` is a class allowing to move and rotate the player while simultaneously parenting the notes to make them follow the player's movement and rotation, you can also assign extra tracks to the player or the notes, allowing for note mods and small player movements while moving the player.
 ### Example
 ```js
 const anim = new playerAnim(0, 50, player => {
@@ -121,7 +121,7 @@ gradient.push()
 |`easing`|`EASE`|The easing to use on each color in the gradient.|
 
 ### Lerp Gradient
-`lerpGradient` is a class that helps to return rgb colors that lerp a hue gradient.
+`lerpGradient` is a class that helps to return RGB colors that lerp a hue gradient.
 ### Example
 ```js
 const wall = new Wall()
@@ -186,7 +186,7 @@ water.addGroup = {
 ### Example
 ```js
 const menv = new multiEnv()
-menv.contains = ["PlayersPlace","PillarL"];
+menv.contains = ["PlayersPlace", "PillarL"];
 menv.regex = ["Clouds$"];
 menv.push(env => {
 	env.position = [0,10,100]
@@ -242,13 +242,13 @@ group.addGroup = {
    scene
 }
 ```
-This one can get a little confusing so let me explain - this will add a primary group to your scene with customizable lightID, lightType and blender material name.  This will help you with lighting your lasers by adding a number after your material ie: `Lighting1` which will be assigned to the 1st available interval to your assigned lightID meaning you no longer have to guess which light is which.
+This one can get a little confusing so let me explain - this will add a primary group to your scene with customizable lightID, lightType, and Blender material name.  This will help you with lighting your lasers by adding a number after your material ie: `Lighting1` which will be assigned to the 1st available interval to your assigned lightID meaning you no longer have to guess which light is which.
 ### Params
 | Param            | Type                           | description                                                              |
 |------------------|--------------------------------|--------------------------------------------------------------------------|
-| `object`         | `GroupObjectTypes`             | the object (laser) of your added group, Environment or geometry          |
-| `ammount`        | `number`                       | the amount of lasers placed in blender with the material name            |
-| `blenderMatName` | `string`                       | the name of the material assigned in blender (without the added numbers) |
+| `object`         | `GroupObjectTypes`             | the object (laser) of your added group, Environment, or geometry          |
+| `amount`        | `number`                       | the number of lasers placed in Blender with the material name            |
+| `blenderMatName` | `string`                       | the name of the material assigned in Blender (without the added numbers) |
 | `lightID`        | `number`                       | the minimum light id of the 1st laser                                    |
 | `lightType?`     | `number`                       | the light type of the assigned lasers                                    |
 | `addGroup?`      | `{boolean, ModelScene, Vec3?}` | add as a primary group?, scene name, transform for object                |
@@ -265,7 +265,7 @@ filterGeometry(
    }
 )
 ```
-This will filter geometry with track `"sickTrackBruh"` and assign it to position `[0, 0, 0]`
+This will filter geometry with the track `"sickTrackBruh"` and assign it to position `[0, 0, 0]`
 ### Params
 | Param      | Type                           | description                                    |
 |------------|--------------------------------|------------------------------------------------|
@@ -282,7 +282,7 @@ filterEnvironment(
    }
 )
 ```
-This will filter environment pieces with track `"lessSickTrackBruh"` assigning them to position `[0, 1, 0]`
+This will filter environment pieces with the track `"lessSickTrackBruh"` assigning them to position `[0, 1, 0]`
 ### Params
 | Param      | Type                           | Description                                       |
 |------------|--------------------------------|---------------------------------------------------|
@@ -305,7 +305,7 @@ filterNotes(
 |`value`|`number[] \| string \| number \| boolean`|The value that the property must be to pass.|
 |`forEach`|`(x: Note) =>  void`|What to execute for each note that passes.|
 ## Shape generator
-Shape generator will make a shape with customizable sides, radius, position, scale and rotation.
+Shape generator will make a shape with customizable sides, radius, position, scale, and rotation.
 ### Example
 ```ts
 const tri = new shapeGenerator("water")
@@ -321,13 +321,13 @@ tri.push()
 ### Params
 | Param          | Type      | description                                                                              |
 |----------------|-----------|------------------------------------------------------------------------------------------|
-| `material`     | `GeometryMaterial`  | The materail to use for your shape. Can either be a raw geo material, or the name of a premade material.                                                      |
+| `material`     | `GeometryMaterial`  | The material to use for your shape. Can either be a raw geo material, or the name of a premade material.                                                      |
 | `sides`        | `number`  | The number of sides of the shape.                                                         |
 | `radius`       | `number`  | The radius of the shape.                                                                  |
 | `position`     | `Vec3`    | The position of the shape.                                                                |
 | `scale`        | `Vec3`    | The scale of the shape.                                                                   |
 | `rotation`     | `Vec3`    | The rotation of the shape.                                                               |
-| `innercorners` | `boolean` | Changes the way that corners are joined. Triangles look better (imo) with inner corners. |
+| `innercorners` | `boolean` | Changes the way that corners are joined. Triangles look better (IMO) with inner corners. |
 | `track`        | `string`  | The track to assign the shape to.                                                         |
 | `iterateTrack` | `boolean` | If false, each piece of the shape will have the same track, if true they will have individual tracks.                                      |
 ## Note Mods
@@ -336,15 +336,15 @@ tri.push()
 ```js
 new noteMod(0,64).noteLine()
 ```
-This will make all the notes from beat 0-64 have the "note line" animation.
+This will make all the notes from beats 0-64 have the "note line" animation.
 ### Params
 |Param|Type|Description|
 |---|---|---|
 |`startTime`|`number`|The starting time of the notes, including notes on this time.|
 |`endTime`|`number`|The ending time of the notes, excluding notes on this time.|
-|`extraData`|`(x: Note) =>  void`|Anything extra to add to the notes on top of the notemods.|
+|`extraData`|`(x: Note) =>  void`|Anything extra to add to the notes on top of the note mods.|
 
-Each individual note mod may also have it's own params. If you are using VSCode, you should see a brief descrption of how to use the params in the popup window. However, all params have default values, so you don't need to specify anything if you just want the basic note mod.
+Each individual note mod may also have its own params. If you are using VSCode, you should see a brief description of how to use the params in the popup window. However, all params have default values, so you don't need to specify anything if you just want the basic note mod.
 ## Builders
 Builders are essentially an alternative syntax for compatible classes, using custom types to allow for named parameters.
 ### despawnerBuilder
@@ -445,7 +445,7 @@ new shapeBuilder({
 | `position`     | `Vec3`    | the position of the shape                                                                |
 | `scale`        | `Vec3`    | the scale of the shape                                                                   |
 | `rotation`     | `Vec3`    | the rotation of the shape                                                                |
-| `innercorners` | `boolean` | Changes the way that corners are joined. Triangles look better (imo) with inner corners. |
+| `innercorners` | `boolean` | Changes the way that corners are joined. Triangles look better (IMO) with inner corners. |
 | `track`        | `string`  | the track to assign the shape to                                                         |
 | `iterateTrack` | `boolean` | Changes the track value for each piece of the shape                                      |
 ## Constants
@@ -477,7 +477,7 @@ new functionLogger()
 ```
 ### Random Array
 `randArray` is a class that creates an array of random numbers with an optional seed for reproducible results.
-It has the option to produce numbers with no identical consecutives, or even no identical numbers whatsoever.
+It has the option to produce numbers with no identical consecutive numbers or even no identical numbers whatsoever.
 ```js
 const array = new randArray(69420, [0, 100], 100, 2).runUnique()
 ```
@@ -495,7 +495,7 @@ console.log(seedRNG(0,10,"a cool seed, can also be a number"))
 ### Log Functions
 `logFunctions` is a function that can be run at the top of your map script to console log MapKey events as they are executed.
 ### RGB converter
-`rgb` is a function that easily converts gamma rgb to linear rgb. i.e., rgb with values from 0 to 255, into rgb with values from 0 to 1.
+`rgb` is a function that easily converts gamma RGB to linear RGB. i.e., RGB with values from 0 to 255, into RGB with values from 0 to 1.
 ```js
 console.log(rgb(colors.rgb.coral))
 ```
@@ -523,7 +523,7 @@ A few functions to help with basic vector math.
 |`vectorMagnitude` |Finds the magnitude of a given vector.|
 |`vectorUnit`|Finds the unit vector in the same direction as a given vector.|
 ### Point Rotation
-`pointRotation` finds the rotation of an object at point1 so that it is facing towards point2.
+`pointRotation` finds the rotation of an object at point 1 so that it is facing toward point 2.
 ```js
 console.log(pointRotation([0, 0, 0], [0, 10, 10]))
 ```
