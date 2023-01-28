@@ -254,7 +254,7 @@ This one can get a little confusing so let me explain - this will add a primary 
 | `addGroup?`      | `{boolean, ModelScene, Vec3?}` | add as a primary group?, scene name, transform for object                |
 
 ## Filters
-Filters are functions similar to `notesBetween` allowing you to filter environment and geometry pieces based on certain properties.
+Filters are functions similar to `notesBetween` except they filter for objects based on a property and a value. For example, all notes with a direction of 5, or all geometry with the track "cool track".
 ### Geometry filter
 ```ts
 filterGeometry(
