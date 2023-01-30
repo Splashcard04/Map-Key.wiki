@@ -529,6 +529,6 @@ console.log(pointRotation([0, 0, 0], [0, 10, 10]))
 ```
 ### Repeat
 If you are really lazy like me, then you might find this function useful. It writes out a `for` loop for you in a very simple function.
-```js
+```ts
 repeat(10,rep => {console.log(rep)})
 ```
