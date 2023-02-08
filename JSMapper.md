@@ -1,7 +1,7 @@
 # Install
 in a terminal, run 
 ```powershell
-npm i mapkeyjsm
+npm i mk_jsm
 ```
 this will copy the files to your `node_modules` directory
 # Importing
