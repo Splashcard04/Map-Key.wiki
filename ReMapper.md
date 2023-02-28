@@ -384,68 +384,26 @@ This one can get a little confusing so let me explain - this will add a primary 
 
 Filters are functions similar to `notesBetween` except they filter for objects based on a property and a value. For example, all notes with a direction of 5, or all geometry with the track "cool track".
 
-### Geometry filter
+The available functions are `filterGeometry()`, `filterEnvironments()`, and `filterNotes()`.
+
+### Example
 
 ```ts
-filterGeometry(
-   "track",
-   "sickTrackBruh",
-   x = > {
-      x.position = [0, 0, 0]
-   }
-)
-```
-
-This will filter geometry with the track `"sickTrackBruh"` and assign it to position `[0, 0, 0]`
-
-#### Params
-
-| Param      | Type                           | description                                    |
-|------------|--------------------------------|------------------------------------------------|
-| `property` | `GEO_FILTER_PROPS`             | the property to filter your geometry with      |
-| `value`    | `number[] \| string \| number` | the value to filter your geometry with         |
-| `forEach`  | `(x: Geometry) => void`        | the modifications to filtered Geometry objects |
-
-### Environment filter
-
-```ts
-filterEnvironment(
-   "track",
-   "lessSickTrackBruh",
+filterEnvironments(
+    [["track", "lessSickTrackBruh"]],
    x => {
       x.position = [0, 1, 0]
    }
 )
 ```
 
-This will filter environment pieces with the track `"lessSickTrackBruh"` assigning them to position `[0, 1, 0]`
+### Params
 
-#### Params
-
-| Param      | Type                           | Description                                       |
-|------------|--------------------------------|---------------------------------------------------|
-| `property` | `ENV_FILTER_PROPS`             | the property to filter your environment with      |
-| `value`    | `number[] \| string \| number` | the value to filter your environment with         |
-| `forEach`  | `(x: Environment) => void`     | the modifications to filtered environment objects |
-
-### Note Filter
-
-```js
-filterNotes(
- "x",
- "0",
- note => {
-  note.animate.localRotation = [[0,0,90,0],[0,0,0,0.5,"easeOutExpo"]]
-})
-```
-
-#### Params
-
-|Param|Type|Description|
-|-----|-----|----|
-|`property`|`NOTE_FILTER_PROPS \| rotation \| localRotation`|The property to check for on each note. This can either be an auto-fill property like "position", or it can be one of the available enums (like rotation.x).|
-|`value`|`number[] \| string \| number \| boolean`|The value that the property must be to pass.|
-|`forEach`|`(x: Note) =>  void`|What to execute for each note that passes.|
+All filters have the same params, but with properties relative to the specific type of object they are targetting (e.g., `fake` property  on notes).
+| Param      | Type                           | description                                    |
+|------------|--------------------------------|------------------------------------------------|
+| `filter` | `[[GEO_FILTER_PROPS, number[] \| string \| number]]`             | The [[property, value], [property, value]] etc. that the geometry must have to pass.     |
+| `forEach`  | `(x: Geometry) => void`        | the modifications to filtered Geometry objects |
 
 ## Shape Generators
 
