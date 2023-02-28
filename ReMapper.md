@@ -91,7 +91,7 @@ This will move all environment pieces to -9999 on all axis, it will then restore
 | `lookup`         | `rm.LOOKUP` (lookup method) | The lookup method to find your IDs to despawn and exclude.                                                                                                                                         |
 | `ids`            | `string[]`                  | An array of environment IDs to despawn (hint, use `"Environment"` and `"Contains"` to despawn an entire environment.                                                                               |
 | `excludes`       | `string[]`                  | Exclude anything from your original array if ids (useful for bringing back small amounts of environment pieces after despawning a lot).                                                            |
-| `hardDespawn()`  | `string[]`                  | Set slected environment piece to `active = false`. This will mean that environment objects and their children cannot be reused later. |
+| `hardDespawn()`  | `string[]`                  | Set selected environment piece to `active = false`. This will mean that environment objects and their children cannot be reused later. |
 
 ## Player Animation
 
