@@ -402,7 +402,7 @@ filterEnvironments(
 All filters have the same params, but with properties relative to the specific type of object they are targetting (e.g., `fake` property  on notes).
 | Param      | Type                           | description                                    |
 |------------|--------------------------------|------------------------------------------------|
-| `filter` | `[[GEO_FILTER_PROPS, number[] \| string \| number]]`             | The [[property, value], [property, value]] etc. that the geometry must have to pass.     |
+| `filter` | `[[GEO_FILTER_PROPS, number[] \| string \| number]]`             | The `[[property, value], [property, value]]` etc. that the geometry must have to pass.     |
 | `forEach`  | `(x: Geometry) => void`        | the modifications to filtered Geometry objects |
 
 ## Shape Generators
