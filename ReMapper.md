@@ -650,13 +650,14 @@ const array = new randArray(69420, [0, 100], 100, 2).runUnique()
 
 ### Procedural Noise
 
-`Noise` is a class that creates a noise map with an optional seed for reproducible results. Noise values range from roughly -0.9 to 0.9. It can then be used to create 2d, 3d, or 4d noise.
+`Noise` is a class that creates a noise map with an optional seed for reproducible results. It can then be used to create 2d, 3d, or 4d noise.
 
 ```js
 const noise = new Noise()
-console.log(noise.point2d([1,0]))
+console.log(noise.point2d([1,0],[10,20]))
 ```
 
+The `[1,0]` is the point/coord on the noise map that you want to get the value of. The `[10,20]` is the range that the noise will be between.
 ### Seeded RNG
 
 `seedRNG` is a function that returns a random number with an optional seed for reproducible results.
