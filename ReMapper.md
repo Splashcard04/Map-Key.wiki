@@ -12,19 +12,19 @@ MapKey is a feature-packed extension of ReMapper designed to make many tedious t
 A basic import statement for Map Key looks like this:
 
 ```ts
-import { } from "https://deno.land/x/mapkey@1.3.0/src/ReMapper/mod.ts"
+import { } from "https://deno.land/x/mapkey@1.3.1/src/ReMapper/mod.ts"
 ```
 
 You can add classes and functions to the import just like this:
 
 ```ts
-import { despawner, Polygon, optimizeMaterials } from "https://deno.land/x/mapkey@1.3.0/src/ReMapper/mod.ts"
+import { despawner, Polygon, optimizeMaterials } from "https://deno.land/x/mapkey@1.3.1/src/ReMapper/mod.ts"
 ```
 
 You can also import everything like this:
 
 ```ts
-import * as mk from "https://deno.land/x/mapkey@1.3.0/src/ReMapper/mod.ts"
+import * as mk from "https://deno.land/x/mapkey@1.3.1/src/ReMapper/mod.ts"
 ```
 
 This isn't recommended though, because you will have to prefix everything with `mk`.
